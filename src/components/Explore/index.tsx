@@ -1,0 +1,35 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+import ExploreGrid from './ExploreGrid';
+import { VexloreEcosystem } from './VexloreEcosystem';
+import { DataStreamProvider } from '@/contexts/DataStreamProvider';
+import { ExploreMsgHandler } from './ExploreMsgHandler';
+import { ExploreProvider } from '@/contexts/ExploreProvider';
+import { PropsWithChildren } from 'react';
+import { PumpFeedProvider } from '@/contexts/PumpFeedProvider';
+
+const Explore = () => {
+  return (
+    <ExploreContext>
+      <div className="py-6 px-4 md:px-6">
+        <VexloreEcosystem />
+        <ExploreGrid className="flex-1" />
+      </div>
+    </ExploreContext>
+  );
+};
+
+const ExploreContext = ({ children }: PropsWithChildren) => {
+  return (
+    <div className="flex flex-col h-full">
+      <ExploreMsgHandler />
+
+      <ExploreProvider>
+        <DataStreamProvider>
+          <PumpFeedProvider>{children}</PumpFeedProvider>
+        </DataStreamProvider>
+      </ExploreProvider>
+    </div>
+  );
+};
+
+export default Explore;
